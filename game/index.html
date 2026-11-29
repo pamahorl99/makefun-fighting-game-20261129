@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — a two-player fighting game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #120a1c;
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  #wrap {
+    text-align: center;
+  }
+  canvas {
+    display: block;
+    background: #160f2e;
+    box-shadow: 0 0 60px rgba(255, 122, 42, 0.25), 0 0 0 1px rgba(255, 209, 102, 0.25);
+    image-rendering: auto;
+  }
+  #hint {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">Ember Clash — an original two-player fighting game. Best of 3 rounds. Click the game, then press 1, 2 or 3 to choose a mode.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
