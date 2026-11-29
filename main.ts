@@ -20,6 +20,20 @@ import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
+
+// ---- Ember Clash: this entry's own boot (written for the fighting-game entry) ----
+// Ember Clash is a two-player fighting game (Kael the Ember Blade vs Orin the
+// Stone Anvil) in game/, plain static files a desktop browser loads offline.
+// The entrypoint hands game/ and screenshots/ in and writes /output/dossier.json.
+const GAME_TITLE = 'Ember Clash';
+const GAME_MODES = ['pvp-cpu', 'pvp-local', 'cpu-demo'] as const;
+
+// Pre-flight: the page the browser opens must be there before anything is copied.
+const indexHtml = join(here, 'game', 'index.html');
+if (!existsSync(indexHtml)) {
+  throw new Error(`${GAME_TITLE}: game/index.html is missing, so there is no page to hand in`);
+}
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
@@ -43,6 +57,9 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // Hand-in summary for the local run log: the dossier buildDossier just wrote.
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  console.log(`${GAME_TITLE}: dossier written (${dossierBytes.toLocaleString('en-US')} bytes; modes: ${GAME_MODES.join(', ')})`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
